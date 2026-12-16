@@ -367,8 +367,8 @@ public class ContractorDaoImpl implements ContractorDao{
 			    contreg.getManagerName(),
 
 			    // Ensure these are Integers
-			    contreg.getTotalStrength() != null ? Integer.parseInt(contreg.getTotalStrength()) : null,
-			    contreg.getRcMaxEmp() != null ? Integer.parseInt(contreg.getRcMaxEmp()) : null,
+			    contreg.getTotalStrength() != null   && !contreg.getTotalStrength().trim().isEmpty() ? Integer.parseInt(contreg.getTotalStrength().trim()) : null,
+			    contreg.getRcMaxEmp() != null && !contreg.getRcMaxEmp().trim().isEmpty() ? Integer.parseInt(contreg.getRcMaxEmp().trim()) : null,
 
 			    contreg.getNatureOfWork(),
 			    contreg.getLocofWork(),
@@ -378,8 +378,11 @@ public class ContractorDaoImpl implements ContractorDao{
 			    contreg.getContractType(),
 
 			    // Convert to java.sql.Date
-			    contreg.getContractFrom() != null ? java.sql.Date.valueOf(contreg.getContractFrom()) : null,
-			    contreg.getContractTo() != null ? java.sql.Date.valueOf(contreg.getContractTo()) : null,
+			   // contreg.getContractFrom() != null ? java.sql.Date.valueOf(contreg.getContractFrom()) : null,
+			   // contreg.getContractTo() != null ? java.sql.Date.valueOf(contreg.getContractTo()) : null,
+			    contreg.getContractFrom() != null && !contreg.getContractFrom().trim().isEmpty() ? java.sql.Date.valueOf(contreg.getContractFrom().trim()): null,
+
+		       contreg.getContractTo() != null && !contreg.getContractTo().trim().isEmpty() ? java.sql.Date.valueOf(contreg.getContractTo().trim()): null,
 
 			    contreg.getRequestType(),
 			    contreg.getStatus(),
@@ -389,7 +392,7 @@ public class ContractorDaoImpl implements ContractorDao{
 			    contreg.getPan(),
 			    contreg.getPanDoc(),
 
-			    contreg.getPfApplyDate() != null ? java.sql.Date.valueOf(contreg.getPfApplyDate()) : null,
+			    contreg.getPfApplyDate() != null && !contreg.getPfApplyDate().trim().isEmpty() ? java.sql.Date.valueOf(contreg.getPfApplyDate().trim()) : null,
 			    contreg.getGst(),
 			    contreg.getAddress(),
 			    contreg.getEmail(),

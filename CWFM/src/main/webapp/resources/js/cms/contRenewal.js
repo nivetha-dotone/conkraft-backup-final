@@ -6,6 +6,7 @@ function redirectToContractorRenew() {
             document.getElementById("mainContent").innerHTML = xhr.responseText;
             setDateRange();
            initializeContractorRenewalAutoSelects(); 
+             initializeDynamicMandatoryFields("mainContent");
         }
     };
     xhr.open("GET", "/CWFM/renewal/create", true);
@@ -26,6 +27,7 @@ function redirectToContractorRenewView() {
     xhr.onreadystatechange = function () {
         if (xhr.readyState == 4 && xhr.status == 200) {
             document.getElementById("mainContent").innerHTML = xhr.responseText;
+            initializeDynamicMandatoryFields("mainContent");
         }
     };
     xhr.open("GET", "/CWFM/renewal/view/" + contractorregId, true);
@@ -423,13 +425,19 @@ showLoader();
 	$("#docTabGlobalError").hide().text("");
     $("label[id^='error-']").hide();
     
+      // 1. Dynamic mandatory and regex validation
+    if (!validateDynamicMandatoryFields("principalEmployerContent")) {
+        hideLoader();
+        return;
+    }
+    
     let basicValid = true;
     let otherFields = true;
     
-     if (!validateFormData()) {
-        basicValid = false;
-         hideLoader();
-    }
+     //if (!validateFormData()) {
+     //   basicValid = false;
+     //    hideLoader();
+   // }
      if (!validateDocumentsForRenewal()) {
         otherFields = false;
          hideLoader();
@@ -848,6 +856,7 @@ function redirectToContractorRenewViewById(contractorregId) {
         if (xhr.readyState == 4 && xhr.status == 200) {
 
             document.getElementById("mainContent").innerHTML = xhr.responseText;
+            initializeDynamicMandatoryFields("mainContent");
         }
     };
 

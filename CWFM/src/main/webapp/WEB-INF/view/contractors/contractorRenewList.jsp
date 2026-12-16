@@ -206,5 +206,6 @@ table th {
 				</c:forEach>
 			</tbody>
 		</table>
+		</div>
 </body>
 </html>

@@ -418,7 +418,7 @@ label {
 </head>
 <body>
     
-    <div id="principalEmployerContent">
+    <div id="principalEmployerContent"  data-module-code="BILLVERIFICATION">
     <div class="tabs-container">
         <div class="tabs">
             <button class="active" data-target="tab1" onclick="showTabOther('tab1')">Basic Information</button>
@@ -443,12 +443,12 @@ label {
         <tbody>
            <tbody>
 			<tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.transactioId"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.transactioId"/></label></th>
                 <td><input type="text" id="transactionId" name="transactionId" value="${transactionId}" style="height: 20px;" size="30" maxlength="30" readonly /></td>
                  </tr>
                   <input type="hidden" id="loggedInUserAccount" value="${sessionScope.loginuser.userAccount}">
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.unitName"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.unitName"/></label></th>
                 <td>
                 
                 <%-- <select class="custom-select" id="unitId" name="unitId" onchange="getContractorsForBill(this, '${sessionScope.loginuser.userAccount}')"> --%>
@@ -467,11 +467,11 @@ label {
                                 <label id="error-principalEmployer"style="color: red;display: none;">Unit Name is required</label>
                            
                 </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.unitCode"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.unitCode"/></label></th>
                 <td><input type="text" id="unitCodeId" name="unitCode"  style="height: 20px;" size="30" maxlength="30" readonly   /></td>
              </tr>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorName"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorName"/></label></th>
                 <td>
                 <select class="custom-select" id="contractor" name="contractorId" onchange="getWorkordersForBill(this)">
             						<option value="">Please select Contractor</option>
@@ -486,17 +486,17 @@ label {
         					
                 </td>
                 
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.vendorCode"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.vendorCode"/></label></th>
                 <td><input type="text" id="contractorCodeId" name="contractorCode" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
                 
             </tr>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.billStartDate"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.billStartDate"/></label></th>
                 <td>
                 <input id="billStartDateId" name="billStartDate" class="pfapplydatetimepicker" style="width: 100%;height: 20px;  color: #495057;" type="text" size="30" maxlength="30" autocomplete="off" >
                 	<label id="error-billStartDate" style="color: red;display: none;">Bill start date is required</label>
                 </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.billEndDate"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.billEndDate"/></label></th>
                 <td>
                 <input id="billEndDateId" name="billEndDate" class="pfapplydatetimepicker" style="width: 100%;height: 20px; color: #495057;" type="text" size="30" maxlength="30" autocomplete="off" >
                 	<label id="error-billEndDate" style="color: red;display: none;">Bill end date is required</label>
@@ -504,7 +504,7 @@ label {
                 </td>
             </tr>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.workorderCode"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.workorderCode"/></label></th>
                 <td>
                 <select class="custom-select" id="workorder" name="workorderId" onchange="setDates(this)" >
                                 <option value="">Please select Workorder</option>
@@ -517,7 +517,7 @@ label {
                                 </select>
                                 <label id="error-workorder" style="color: red;display: none;">Workorder Code is required</label>
                             
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.billType"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.billType"/></label></th>
                 <td>
                 <select class="custom-select" name="billType" id="billType">
 				<option value="">Please select Bill Type</option>
@@ -531,13 +531,13 @@ label {
                 </td>
             </tr>
              <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.workorderValidFrom"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.workorderValidFrom"/></label></th>
                 <td><input type="text" id="woValidFromId" name="woValidFrom" value="${billverification.woValidFrom}" style="height: 20px;" size="30" maxlength="30"  readonly /></td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.workorderValidTo"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.workorderValidTo"/></label></th>
                 <td><input type="text" id="woValidToId" name="woValidTo" value="${billverification.woValidTo}" style="height: 20px;" size="30" maxlength="30"  readonly  /></td>
             </tr>
 			<tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.billCategory"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.billCategory"/></label></th>
                 <td>
                 	<select class="custom-select" name="billCategory" id="billCategory">
 				<option value="">Please select Bill Category</option>
@@ -687,7 +687,7 @@ label {
                 </tr>
 
             </c:forEach>
-
+<label id="error-hrCehecklist" style="color:red; display:none; margin-top:8px;">All Check Points are mandatory</label>
         </tbody>
 
     </table>

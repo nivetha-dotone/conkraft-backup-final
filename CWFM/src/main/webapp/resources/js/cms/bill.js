@@ -36,6 +36,7 @@ function exportCSVFormat() {
     xhr.onreadystatechange = function() {
         if (xhr.readyState == 4 && xhr.status == 200) {
             document.getElementById("mainContent").innerHTML = xhr.responseText;
+             initializeDynamicMandatoryFields("mainContent");
         }
     };
     xhr.open("GET", "/CWFM/billVerification/view/" + transactionId , true);
@@ -213,6 +214,10 @@ function redirectToBillAdd() {
             document.getElementById("mainContent").innerHTML = xhr.responseText;
             setDateRange();
             initializeBillAutoSelects();
+            
+                        // Read module code from the loaded JSP.
+            initializeDynamicMandatoryFields("mainContent");
+            
         }
     };
     xhr.open("GET", "/CWFM/billVerification/createBill", true);
@@ -351,7 +356,14 @@ async function saveBtn() {
     $("label[id^='error-']").hide();
 
     try {
-        // 1. Run existing validations.
+      // 1. Validate dynamically configured mandatory fields.
+        if (!validateDynamicMandatoryFields("principalEmployerContent")) {
+            hideLoader();
+            return;
+        }
+
+        
+        // 2. Run existing validations.
         const basicValid = validateBillFormData();
         const filesValid = validateMandatoryFiles();
         const statutoryfilesValid = validateStatutoryMandatoryFiles();
@@ -702,7 +714,7 @@ function showFileNameBill(input, id) {
 						}
 						}//eofunc
 						
-function validateBillFormData() {
+function validateBillBasicFormData() {
     let isValid = true;
     const vendorCode = $("#contractor").val().trim();
     if (vendorCode === "") {
@@ -1393,6 +1405,7 @@ function redirectToBillViewById(transactionId) {
         if (xhr.readyState == 4 && xhr.status == 200) {
 
             document.getElementById("mainContent").innerHTML = xhr.responseText;
+             initializeDynamicMandatoryFields("mainContent");
         }
     };
 
@@ -1864,7 +1877,7 @@ function displayCsvInNewTab(csvText, newTab, fileName) {
 function validateHrChecklist() {
 
     let isValid = true;
-
+ $("#error-hrCehecklist").hide();
     // Clear previous validation borders
     $("#tab4 .checklist-row").find(
         ".statusValue, .valid-upto-input"
@@ -1882,7 +1895,7 @@ function validateHrChecklist() {
             status.css("border", "1px solid red");
 
             isValid = false;
-
+        $("#error-hrCehecklist").show();
             return;
         }
 
@@ -1907,6 +1920,8 @@ function validateHrChecklist() {
                     validUpto.css("border", "1px solid red");
 
                     isValid = false;
+                    
+                     $("#error-hrCehecklist").hide();
                 }
             }
         }
@@ -1916,3 +1931,45 @@ function validateHrChecklist() {
     return isValid;
 }
 
+function validateBillFormData() {
+
+    let isValid = true;
+
+    const billStartDateStr = $("#billStartDateId").val().trim();
+    const billEndDateStr = $("#billEndDateId").val().trim();
+
+    // Compare dates only when both dates are provided.
+    if (billStartDateStr !== "" && billEndDateStr !== "") {
+
+        const startDate = new Date(billStartDateStr);
+        const endDate = new Date(billEndDateStr);
+
+        if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+
+            $("#error-billEndDate")
+                .text("Please enter valid Bill Start Date and Bill End Date.")
+                .show();
+
+            isValid = false;
+
+        } else if (endDate <= startDate) {
+
+            $("#error-billEndDate")
+                .text("Bill End Date must be greater than Bill Start Date.")
+                .show();
+
+            isValid = false;
+
+        } else {
+
+            $("#error-billEndDate").hide();
+        }
+
+    } else {
+
+        // No comparison when either date is empty.
+        $("#error-billEndDate").hide();
+    }
+
+    return isValid;
+}

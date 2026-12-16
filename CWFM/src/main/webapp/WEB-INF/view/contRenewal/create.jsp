@@ -401,7 +401,7 @@ label {
 <body>
        
        
-    <div id="principalEmployerContent">
+    <div id="principalEmployerContent" data-module-code="CONTRACTORRENEWAL">
         <div class="tabs-container">
         <div class="tabs">
               <button class="active" data-target="tab1" onclick="showTabOther('tab1')">Basic Information</button>
@@ -426,12 +426,12 @@ label {
     <table cellspacing="0" cellpadding="0">
         <tbody>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorRenewalId"/> </label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorRenewalId"/> </label></th>
                 <td>
                 	<input id="contractorregId" name="contractorregId" value="${contractorregId}" style="width: 100%;height: 20px;" type="text" size="30" maxlength="30" readonly>
                 	<label id="error-registrationid" style="color: red;display: none;">Registration ID is required</label>
                 </td>
-                 <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.principalEmployer"/></label></th>
+                 <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.principalEmployer"/></label></th>
 				 <td><select class="custom-select" id="principalEmployerId" name="principalEmployer" onchange="getAllContractorsForRenew(this.value)" style="width: 100%;height: 25px; ">
                                 <option value="">Please select Principal Employer</option>
                                 <c:forEach var="pe" items="${PrincipalEmployer}">
@@ -441,7 +441,7 @@ label {
                     </td>
            </tr>
             <tr>
-              <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorName"/></label></th>
+              <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorName"/></label></th>
                 <td>
                 	<input id="contractorNameId" name="contractorName" style="width: 100%;height: 20px; text-transform: capitalize;" type="text" size="30" maxlength="30" autocomplete="off" readonly>
                 	<div style="text-align: right;">
@@ -450,7 +450,7 @@ label {
                 	<label id="error-contractorname" style="color: red;display: none;">Contractor name is required</label>
                 </td>
                  
-          <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.vendorCode"/></label></th>
+          <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.vendorCode"/></label></th>
                 <td>
                 	 <select class="custom-select" id="vendorCodeId" name="vendorCode"  onchange="getAllContractorDetailForRenewal(this.value)">
             						<option value="">Please select Vendor Code</option>
@@ -461,7 +461,7 @@ label {
                
             </tr>
              <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.emailAddress"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.emailAddress"/></label></th>
                 <td>
                 	<input id="emailId" name="email" style="width: 100%;height: 20px;" type="text" size="30" maxlength="50" autocomplete="off">
                 	<div style="text-align: right;">
@@ -469,7 +469,7 @@ label {
        </div>
                 	<label id="error-email" style="color: red;display: none;">Email is required</label>
                 </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.mobileNumber"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.mobileNumber"/></label></th>
                 <td>
                 	<input id="mobileId" name="mobile" style="width: 100%;height: 20px;" type="text" size="10" maxlength="10"  inputmode="numeric" pattern="[0-9]*" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')"  autocomplete="off">
                 	<div style="text-align: right;">
@@ -481,7 +481,7 @@ label {
             </tr>
             
              <tr>
-           	   <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorAadhar"/></label></th>
+           	   <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorAadhar"/></label></th>
                 <td>
                 	<input id="aadharId" name="aadhar" style="width: 100%;height: 20px;" type="text" size="30" maxlength="12" inputmode="numeric" pattern="[0-9]*" maxlength="12" oninput="this.value = this.value.replace(/[^0-9]/g, '')" autocomplete="off">
                 	<div style="text-align: right;">
@@ -489,7 +489,7 @@ label {
     </div>
                 	<label id="error-aadhar" style="color: red;display: none;">Aadhar Number is required</label>
                 </td>
-               <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.aadharDoc"/></label></th>
+               <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.aadharDoc"/></label></th>
                 <td>
                 	<input type="file" class="form-control aadhardoc" id="aadharDocId" name="aadharDoc"  accept="application/pdf,image/jpeg,image/png" autocomplete="off"/>
                 	<label id="error-aadharDoc" style="color: red;display: none;">Aadhar Document is required</label>
@@ -498,24 +498,24 @@ label {
            </tr>
             <tr>
            	   
-               <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorPan"/></label></th>
+               <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorPan"/></label></th>
                 <td>
                 	<input id="panId" name="pan" style="width: 100%;height: 20px;text-transform: uppercase;" type="text" size="30" maxlength="30" autocomplete="off">
                 	<label id="error-pan" style="color: red;display: none;">Pan Number is required</label>
                 </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.panDoc"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.panDoc"/></label></th>
                 <td>
                 	<input type="file" class="form-control pandoc" id="panDocId" name="panDoc"  accept="application/pdf,image/jpeg,image/png" autocomplete="off"/>
                 	<label id="error-panDoc" style="color: red;display: none;">Pan Document is required</label>
                 </td>
            </tr>
             <tr>
-           	   <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorGst"/></label></th>
+           	   <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorGst"/></label></th>
                 <td>
                 	<input id="gstId" name="gst" style="width: 100%;height: 20px;text-transform: uppercase;" type="text" size="30" maxlength="30" autocomplete="off">
                 	<label id="error-gst" style="color: red;display: none;">GST is required</label>
                 </td>
-               <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorAddress"/></label></th>
+               <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorAddress"/></label></th>
                 <td>
                 	<input id="addressId" name="address" style="width: 100%;height: 20px;text-transform: capitalize;" type="text" size="30" maxlength="30" autocomplete="off">
                 	<div style="text-align: right;">
@@ -526,7 +526,7 @@ label {
                
            </tr>
            <tr>
-           	   <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.pfNumber"/></label></th>
+           	   <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.pfNumber"/></label></th>
                 <td>
                 	<input id="pfNumId" name="pfNum" style="width: 100%;height: 20px;text-transform: uppercase;" type="text" size="30" maxlength="30" autocomplete="off">
                 	<div style="text-align: right;">
@@ -534,7 +534,7 @@ label {
     </div>
                 	<label id="error-pfnumber" style="color: red;display: none;">PF Number is required</label>
                 </td>
-               <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.natureOfWork"/></label></th>
+               <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.natureOfWork"/></label></th>
                 <td>
                 	<input id="natureOfWorkId" name="natureOfWork" style="width: 100%;height: 20px;text-transform: capitalize;" type="text" size="30" maxlength="30" autocomplete="off">
                 	<div style="text-align: right;">
@@ -545,7 +545,7 @@ label {
                
            </tr>
            <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.managerName"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.managerName"/></label></th>
                 <td>
                 	<input id="managerNameId" name="managerName" style="width: 100%;height: 20px;text-transform: capitalize;" type="text" size="30" maxlength="30" autocomplete="off">
                 	<div style="text-align: right;">
@@ -553,7 +553,7 @@ label {
                                 </div>
                 	<label id="error-managername" style="color: red;display: none;">Manager name is required</label>
                 </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.locationOfWork"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.locationOfWork"/></label></th>
                 <td>
                 	<input id="locofWorkId" name="locofWork" style="width: 100%;height: 20px;text-transform: capitalize;" type="text" size="30" maxlength="30" autocomplete="off">
                 	<div style="text-align: right;">
@@ -564,7 +564,7 @@ label {
                 
             </tr>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.totalStrength"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.totalStrength"/></label></th>
                 <td>
                 	<input id="totalStrengthId" name="totalStrength" style="width: 100%;height: 20px;" type="text" size="30" maxlength="30" autocomplete="off">
                 	<div style="text-align: right;">
@@ -572,7 +572,7 @@ label {
                                 </div>
                 	<label id="error-totalStrength" style="color: red;display: none;">Total Strength is required</label>
                 </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.rcMaxEmployees"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.rcMaxEmployees"/></label></th>
                 <td>
                 	<input id="rcMaxEmpId" name="rcMaxEmp" style="width: 100%;height: 20px;" type="text" size="30" maxlength="30" autocomplete="off">
                 	<div style="text-align: right;">
@@ -583,12 +583,12 @@ label {
                
             </tr>
             <tr>
-           	   <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractFrom"/></label></th>
+           	   <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractFrom"/></label></th>
                 <td>
                 	<input id="contractFromId" name="contractFrom" class="contractFromdatetimepicker" style="width: 100%;height: 20px; color: #495057;" type="text" size="30" maxlength="30" autocomplete="off">
                 	<label id="error-contractFrom" style="color: red;display: none;">Contract From is required</label>
                 </td>
-               <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractTo"/></label></th>
+               <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractTo"/></label></th>
                 <td>
                 	<input id="contractToId" name="contractTo" class="expirydatetimepicker" style="width: 100%;height: 20px; color:  #495057;" type="text" size="30" maxlength="30" autocomplete="off">
                 	<label id="error-contractTo" style="color: red;display: none;">Contract To is required</label>
@@ -596,7 +596,7 @@ label {
                
            </tr>
          <tr>
-           	   <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractType"/></label></th>
+           	   <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractType"/></label></th>
            <td>
     <!-- Dropdown for contractor type -->
               <select id="contractTypeId" name="contractType" onchange="toggleMainContractorRow()" style="width: 100%; height: 25px; color: black;">
@@ -608,7 +608,7 @@ label {
               
              <label id="error-contractType" style="color: red; display: none;">Contract Type is required</label>
          </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.isRcVerified"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.isRcVerified"/></label></th>
                 <td>
                 	<input id="rcVerifiedId" name="rcVerified" style="height: 20px;color: black;" type="checkbox" size="30" maxlength="30">
                 	<label id="error-isRcVerified" style="color: red;display: none;">Is RC Verified is required</label>
@@ -618,7 +618,7 @@ label {
         </tr>
         
            <!-- Main Contractor row -->
-       <tr id="mainContractorRow" style="display: none;"><th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.mainContractor"/></label></th>
+       <tr id="mainContractorRow" style="display: none;"><th><label class="custom-label"><span class="required-field"></span><spring:message code="label.mainContractor"/></label></th>
     <td>
         <select class="custom-select" id="mainContractorId" name="mainContractor"  >
             						<option value="">Please select Main Contractor</option>
@@ -628,12 +628,12 @@ label {
    </tr> 
    
 <tr>
-<th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.pfApplyDate"/></label></th>
+<th><label class="custom-label"><span class="required-field"></span><spring:message code="label.pfApplyDate"/></label></th>
                 <td>
                 	<input id="pfApplyDateId" name="pfApplyDate"  class="pfapplydatetimepicker" style="width: 100%;height: 20px; color: black;" type="text" size="30" maxlength="30" autocomplete="off">
                 	<label id="error-pfApplyDate" style="color: red;display: none;">PF apply date is required</label>
                 </td>
-                 <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.pfDoc"/></label></th>
+                 <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.pfDoc"/></label></th>
                 <td>
                 	<input type="file" class="form-control pfdoc" id="pfDocId" name="pfDoc"  accept="application/pdf,image/jpeg,image/png" autocomplete="off"/>
                 	<label id="error-pfDoc" style="color: red;display: none;">PF Document is required</label>

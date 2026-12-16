@@ -390,7 +390,7 @@ label {
 </head>
 <body>
     
-    <div id="principalEmployerContent">
+    <div id="principalEmployerContent"  data-module-code="BILLVERIFICATION">
     <div class="tabs-container">
         <div class="tabs">
             <button class="active" data-target="tab1" onclick="showTabNew('tab1')">Basic Information</button>
@@ -419,37 +419,37 @@ label {
 			<input type="hidden" id="userId" name="userId" value="<%= userId %>">
 			<input type="hidden" id="roleName" name="roleName" value="<%= roleName %>">
 			<input type="hidden" id="roleId" name="roleId" value="<%= roleId %>">
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.transactioId"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.transactioId"/></label></th>
                 <td><input type="text" id="transactionId" name="transactionId" value="${bvr.wcTransId}" style="height: 20px;" size="30" maxlength="30" readonly /></td>
                  </tr>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.unitName"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.unitName"/></label></th>
                 <td>
                 
-	<input type="text" value="${bvr.unitName}" style="height: 20px;width: 100%;" readonly />                           
+	<input type="text" id="unitId" value="${bvr.unitName}" style="height: 20px;width: 100%;" readonly />                           
                 </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.unitCode"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.unitCode"/></label></th>
                 <td><input type="text" id="unitCodeId" name="unitCode"  style="height: 20px;width: 100%;" value="${bvr.unitCode}"  readonly  />
                 	<input type="hidden" id="unitId" name="unitId"  style="height: 20px;width: 100%;" value="${bvr.unitId}"  readonly  />
                 </td>
              </tr>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorName"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorName"/></label></th>
                 <td>
-                <input type="text" value="${bvr.contractorName}" style="height: 20px;width: 100%;" readonly />      
+                <input type="text" id="contractor" value="${bvr.contractorName}" style="height: 20px;width: 100%;" readonly />      
                  </td>
                 
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.vendorCode"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.vendorCode"/></label></th>
                 <td><input type="text" id="contractorCodeId" name="contractorCode" style="height: 20px;width: 100%;" value="${bvr.contractorCode}" readonly  /></td>
                 
             </tr>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.billStartDate"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.billStartDate"/></label></th>
                 <td>
                 <input id="billStartDateId" name="billStartDate" style="width: 100%;height: 20px; color: black;" type="text"  value="${bvr.startDate}"  readonly >
                 	
                 </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.billEndDate"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.billEndDate"/></label></th>
                 <td>
                 <input id="billEndDateId" name="billEndDate" style="width: 100%;height: 20px; color: black;" type="text"  value="${bvr.endDate}"  readonly>
                 	<label id="error-billEndDate" style="color: red;display: none;">Bill end date is required</label>
@@ -457,26 +457,26 @@ label {
                 </td>
             </tr>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.workorderCode"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.workorderCode"/></label></th>
                 <td>
-                 <input type="text" value="${bvr.workOrderNumber}" style="height: 20px;width: 100%;" readonly /> 
+                 <input type="text" id="workorder" value="${bvr.workOrderNumber}" style="height: 20px;width: 100%;" readonly /> 
                 </td>
                             
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.billType"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.billType"/></label></th>
                 <td>
-                <input type="text" value="${bvr.billType}" style="height: 20px;width: 100%;" readonly /> 
+                <input type="text" id="billType" value="${bvr.billType}" style="height: 20px;width: 100%;" readonly /> 
                 </td>
             </tr>
              <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.workorderValidFrom"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.workorderValidFrom"/></label></th>
                 <td><input type="text" id="woValidFromId" name="woValidFrom" value="${bvr.woValidFrom}" style="height: 20px;width: 100%;" size="30" maxlength="30"  readonly /></td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.workorderValidTo"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.workorderValidTo"/></label></th>
                 <td><input type="text" id="woValidToId" name="woValidTo" value="${bvr.woValidTo}" style="height: 20px;width: 100%;" size="30" maxlength="30"  readonly  /></td>
             </tr>
 			<tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.billCategory"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.billCategory"/></label></th>
                 <td>
-                	<input type="text" value="${bvr.services}" style="height: 20px;width: 100%;" readonly /> 
+                	<input type="text" id="billCategory" value="${bvr.services}" style="height: 20px;width: 100%;" readonly /> 
                 	 </td>
                  </tr>
 			<%-- <tr>

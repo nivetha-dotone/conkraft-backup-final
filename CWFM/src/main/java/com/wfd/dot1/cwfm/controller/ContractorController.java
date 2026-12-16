@@ -326,58 +326,212 @@ public class ContractorController {
 	        Files.write(filePath, bytes);
 	    }
 	  
+//	 @PostMapping("/saveReg")
+//	 public ResponseEntity<String> saveReg(
+//	     @RequestParam("jsonData") String jsonData,
+//	     @RequestParam("policyAttachments") List<MultipartFile> attachments,
+//	     @RequestParam(value = "aadharFile", required = false) MultipartFile aadharFile,
+//         @RequestParam(value = "panFile", required = false) MultipartFile panFile,
+//         @RequestParam(value = "pfFile", required = false) MultipartFile pfFile,
+//	     HttpServletRequest request
+//	 ) {
+//	     try {
+//	         // Parse the incoming JSON string into your Java object
+//	         ObjectMapper mapper = new ObjectMapper();
+//	         ContractorRegistration contreg = mapper.readValue(jsonData, ContractorRegistration.class);
+//	         contreg.setAadharDoc(aadharFile.getOriginalFilename());
+//	         contreg.setPanDoc(panFile.getOriginalFilename());
+//	         contreg.setPfDoc(pfFile.getOriginalFilename());
+//	         HttpSession session = request.getSession(false);
+//	         MasterUser user = (MasterUser) (session != null ? session.getAttribute("loginuser") : null);
+//	         contreg.setCreatedBy(String.valueOf(user.getUserId()));
+//
+//	         // Save master registration
+//	         String regId = contrService.saveReg(contreg); // should return contractorregId
+//
+//	         if (regId != null) {
+//	        	 uploadDocuments(aadharFile,String.valueOf(user.getUserId()),regId);
+//	        	 uploadDocuments(panFile,String.valueOf(user.getUserId()),regId);
+//	        	 uploadDocuments(pfFile,String.valueOf(user.getUserId()),regId);
+//	             List<ContractorRegistrationPolicy> policies = contreg.getRegPolicy();
+//
+//	             // Set regId and file details in each policy
+//	             for (int i = 0; i < policies.size(); i++) {
+//	                 ContractorRegistrationPolicy policy = policies.get(i);
+//	                 policy.setContractorRegId(regId);
+//
+//	                 MultipartFile file = attachments.get(i);
+//	                 if (file != null && !file.isEmpty()) {
+//	                     policy.setFileName(file.getOriginalFilename());
+//	                     // Optionally: save file bytes or store to disk
+//	                     uploadDocuments(file,String.valueOf(user.getUserId()),regId);
+//	                 } else {
+//	                     policy.setFileName(null);
+//	                 }
+//	             }
+//
+//	             contrService.savePolicies(policies, contreg);
+//	         }
+//
+//	         return new ResponseEntity<>("contractors/contractorRegistrationList", HttpStatus.OK);
+//	     } catch (Exception e) {
+//	         e.printStackTrace();
+//	         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+//	                 .body("Error saving data: " + e.getMessage());
+//	     }
+//	 }
+
 	 @PostMapping("/saveReg")
 	 public ResponseEntity<String> saveReg(
-	     @RequestParam("jsonData") String jsonData,
-	     @RequestParam("policyAttachments") List<MultipartFile> attachments,
-	     @RequestParam(value = "aadharFile", required = false) MultipartFile aadharFile,
-         @RequestParam(value = "panFile", required = false) MultipartFile panFile,
-         @RequestParam(value = "pfFile", required = false) MultipartFile pfFile,
-	     HttpServletRequest request
+
+	         @RequestParam("jsonData") String jsonData,
+
+	         @RequestParam(value = "policyAttachments", required = false)
+	         List<MultipartFile> attachments,
+
+	         @RequestParam(value = "aadharFile", required = false)
+	         MultipartFile aadharFile,
+
+	         @RequestParam(value = "panFile", required = false)
+	         MultipartFile panFile,
+
+	         @RequestParam(value = "pfFile", required = false)
+	         MultipartFile pfFile,
+
+	         HttpServletRequest request
 	 ) {
+
 	     try {
-	         // Parse the incoming JSON string into your Java object
+
+	         // Parse JSON data
 	         ObjectMapper mapper = new ObjectMapper();
-	         ContractorRegistration contreg = mapper.readValue(jsonData, ContractorRegistration.class);
-	         contreg.setAadharDoc(aadharFile.getOriginalFilename());
-	         contreg.setPanDoc(panFile.getOriginalFilename());
-	         contreg.setPfDoc(pfFile.getOriginalFilename());
+
+	         ContractorRegistration contreg =
+	                 mapper.readValue(jsonData, ContractorRegistration.class);
+
+	         // Get session and logged-in user
 	         HttpSession session = request.getSession(false);
-	         MasterUser user = (MasterUser) (session != null ? session.getAttribute("loginuser") : null);
-	         contreg.setCreatedBy(String.valueOf(user.getUserId()));
 
-	         // Save master registration
-	         String regId = contrService.saveReg(contreg); // should return contractorregId
+	         MasterUser user = (MasterUser) (
+	                 session != null
+	                         ? session.getAttribute("loginuser")
+	                         : null
+	         );
 
-	         if (regId != null) {
-	        	 uploadDocuments(aadharFile,String.valueOf(user.getUserId()),regId);
-	        	 uploadDocuments(panFile,String.valueOf(user.getUserId()),regId);
-	        	 uploadDocuments(pfFile,String.valueOf(user.getUserId()),regId);
-	             List<ContractorRegistrationPolicy> policies = contreg.getRegPolicy();
-
-	             // Set regId and file details in each policy
-	             for (int i = 0; i < policies.size(); i++) {
-	                 ContractorRegistrationPolicy policy = policies.get(i);
-	                 policy.setContractorRegId(regId);
-
-	                 MultipartFile file = attachments.get(i);
-	                 if (file != null && !file.isEmpty()) {
-	                     policy.setFileName(file.getOriginalFilename());
-	                     // Optionally: save file bytes or store to disk
-	                     uploadDocuments(file,String.valueOf(user.getUserId()),regId);
-	                 } else {
-	                     policy.setFileName(null);
-	                 }
-	             }
-
-	             contrService.savePolicies(policies, contreg);
+	         if (user == null) {
+	             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+	                     .body("Session expired. Please login again.");
 	         }
 
-	         return new ResponseEntity<>("contractors/contractorRegistrationList", HttpStatus.OK);
+	         String userId = String.valueOf(user.getUserId());
+
+	         contreg.setCreatedBy(userId);
+
+	         // Set filenames only when files are actually selected.
+	         contreg.setAadharDoc(getFileName(aadharFile));
+	         contreg.setPanDoc(getFileName(panFile));
+	         contreg.setPfDoc(getFileName(pfFile));
+
+	         // Save contractor master registration
+	         String regId = contrService.saveReg(contreg);
+
+	         if (regId != null && !regId.trim().isEmpty()) {
+
+	             // Upload optional contractor documents.
+	             uploadOptionalDocument(aadharFile, userId, regId);
+	             uploadOptionalDocument(panFile, userId, regId);
+	             uploadOptionalDocument(pfFile, userId, regId);
+
+	             // Get policy details
+	             List<ContractorRegistrationPolicy> policies =
+	                     contreg.getRegPolicy();
+
+	             if (policies != null && !policies.isEmpty()) {
+
+	                 for (int i = 0; i < policies.size(); i++) {
+
+	                     ContractorRegistrationPolicy policy = policies.get(i);
+
+	                     policy.setContractorRegId(regId);
+
+	                     // Get corresponding optional policy attachment.
+	                     MultipartFile file = null;
+
+	                     if (attachments != null && i < attachments.size()) {
+	                         file = attachments.get(i);
+	                     }
+
+	                     if (file != null && !file.isEmpty()) {
+
+	                         policy.setFileName(getFileName(file));
+
+	                         // Upload only when the file is selected.
+	                         uploadOptionalDocument(file, userId, regId);
+
+	                     } else {
+
+	                         // No attachment selected.
+	                         policy.setFileName(null);
+	                     }
+	                 }
+
+	                 // Save policies even when no policy attachments exist.
+	                 contrService.savePolicies(policies, contreg);
+	             }
+	         }
+
+	         return new ResponseEntity<>(
+	                 "contractors/contractorRegistrationList",
+	                 HttpStatus.OK
+	         );
+
 	     } catch (Exception e) {
+
 	         e.printStackTrace();
+
 	         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
 	                 .body("Error saving data: " + e.getMessage());
+	     }
+	 }
+
+	 private String getFileName(MultipartFile file) {
+
+		    if (file == null || file.isEmpty()) {
+		        return null;
+		    }
+
+		    String originalFileName = file.getOriginalFilename();
+
+		    if (originalFileName == null || originalFileName.trim().isEmpty()) {
+		        return null;
+		    }
+
+		    // Prevent directory traversal through the supplied filename.
+		    originalFileName = originalFileName.replace("\\", "/");
+
+		    return originalFileName.substring(
+		            originalFileName.lastIndexOf("/") + 1
+		    );
+		}
+
+	 /**
+	  * Upload helper used by the registration flow.
+	  */
+	 private void uploadOptionalDocument(
+	         MultipartFile file,
+	         String userId,
+	         String contractorRegId) throws IOException {
+
+	     if (file == null || file.isEmpty()) {
+	         return;
+	     }
+
+	     String result = uploadDocuments(file, userId, contractorRegId);
+
+	     if (!"success".equals(result)) {
+	         throw new IOException(
+	                 "Unable to upload file: " + getFileName(file)
+	         );
 	     }
 	 }
 

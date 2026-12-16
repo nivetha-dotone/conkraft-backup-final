@@ -77,6 +77,11 @@
  <script src="resources/js/cms/complianceAudit.js"></script>
 
   <script src="resources/js/cms/selfregistration.js"></script>
+  
+  
+<script src="resources/js/cms/mandatoryFieldConfiguration.js"></script>
+<script src="resources/js/cms/dynamicFieldSetup.js"></script>
+<script src="resources/js/cms/dynamicFieldRuntime.js"></script>
   <script src="resources/js/cms/contractorComplianceScoreboard.js?v=2026112302"></script>
 
  <script>

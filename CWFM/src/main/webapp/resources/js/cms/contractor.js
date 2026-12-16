@@ -893,6 +893,8 @@ function validateRenewFormData() {
 		            document.getElementById("mainContent").innerHTML = xhr.responseText;
 		            setDateRange();
 		            initializeContractorMasterAutoSelects();
+                    initializeDynamicMandatoryFields("mainContent");
+            
 		        }
 		    };
 		    xhr.open("GET", "/CWFM/contractor/contReg" , true);
@@ -907,12 +909,17 @@ function validateRenewFormData() {
 		    }
 		    
 		    var selectedRow = selectedCheckboxes[0].closest('tr');
-		    var contractorregId = selectedRow.querySelector('[name="selectedWOs"]').value;
+		    console.log(selectedRow);
+		    var contractorregId = selectedRow.querySelector('[name="selectedContRegs"]').value;
 
 		    var xhr = new XMLHttpRequest();
 		    xhr.onreadystatechange = function() {
 		        if (xhr.readyState == 4 && xhr.status == 200) {
 		            document.getElementById("mainContent").innerHTML = xhr.responseText;
+		            
+		               // Initialize module-wise mandatory configuration.
+            initializeDynamicMandatoryFields("mainContent");
+
 		        }
 		    };
 		    xhr.open("GET", "/CWFM/contractor/contractorview/" + contractorregId, true);
@@ -925,10 +932,16 @@ function validateRenewFormData() {
 		$("#docTabGlobalError").hide().text("");
     $("label[id^='error-']").hide();
     
+     // 1. Dynamic mandatory and regex validation
+    if (!validateDynamicMandatoryFields("principalEmployerContent")) {
+        hideLoader();
+        return;
+    }
+    
     let basicValid = true;
     let otherFields = true;
     
-     if (!validateFormData()) {
+     if (!validateContractDatesData()) {
         basicValid = false;
         hideLoader();
     }
@@ -1559,6 +1572,10 @@ function redirectToContractorRegViewById(contractorregId) {
         if (xhr.readyState == 4 && xhr.status == 200) {
 
             document.getElementById("mainContent").innerHTML = xhr.responseText;
+            
+             // Initialize module-wise mandatory configuration.
+            initializeDynamicMandatoryFields("mainContent");
+
         }
     };
 
@@ -1603,3 +1620,43 @@ $('#contractorlisttable').on('draw.dt', function () {
         );
     });
 });
+function validateContractDatesData() {
+
+    let isValid = true;
+
+    const contractFrom = $("#contractFromId").val().trim();
+    const contractTo = $("#contractToId").val().trim();
+
+    if (contractFrom !== "" && contractTo !== "") {
+
+        const fromDate = new Date(contractFrom);
+        const toDate = new Date(contractTo);
+
+        if (isNaN(fromDate.getTime()) || isNaN(toDate.getTime())) {
+
+            $("#error-contractTo")
+                .text("Please enter valid Contract From and Contract To dates.")
+                .show();
+
+            isValid = false;
+
+        } else if (toDate <= fromDate) {
+
+            $("#error-contractTo")
+                .text("Contract To must be greater than Contract From.")
+                .show();
+
+            isValid = false;
+
+        } else {
+
+            $("#error-contractTo").hide();
+        }
+
+    } else {
+
+        $("#error-contractTo").hide();
+    }
+
+    return isValid;
+}

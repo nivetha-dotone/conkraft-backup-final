@@ -176,7 +176,7 @@ table.ControlLayout td {
 </head>
 <body>
     
-    <div id="principalEmployerContent">
+    <div id="principalEmployerContent" data-module-code="CONTRACTORMASTER">
     <div class="tabs-container">
    
               <button type="submit" class="btn btn-default process-footer-button-cancel ng-binding" style="float: right;" onclick="loadCommonList('/contractor/contRegList','Contractor Master')">Cancel</button>
@@ -208,26 +208,26 @@ table.ControlLayout td {
                 </td>
             </tr> --%>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorRegistrationId"/></label></th>
-                <td><input type="text" name="contractorregId" value="${principalEmployer.contractorregId}" style="height: 20px;" size="30" maxlength="30" readonly /></td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.principalEmployer"/></label></th>
-                <td><input type="text" name="principalEmployer" value="${principalEmployer.principalEmployer}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorRegistrationId"/></label></th>
+                <td><input type="text" id="contractorregId" name="contractorregId" value="${principalEmployer.contractorregId}" style="height: 20px;" size="30" maxlength="30" readonly /></td>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.principalEmployer"/></label></th>
+                <td><input type="text" id="principalEmployerId"  name="principalEmployer" value="${principalEmployer.principalEmployer}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
                 
                  </tr>
             <tr>
-            <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorName"/></label></th>
+            <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorName"/></label></th>
                 <td>
                 	<input id="contractorNameId" name="contractorName" value="${principalEmployer.contractorName}" style="width: 100%;height: 20px;" type="text" size="30" maxlength="30" readonly/>
                 </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.vendorCode"/></label></th>
-                <td><input type="text" name="vendorCode" value="${principalEmployer.vendorCode}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.vendorCode"/></label></th>
+                <td><input type="text" id="vendorCodeId" name="vendorCode" value="${principalEmployer.vendorCode}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
             </tr>
              <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.emailAddress"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.emailAddress"/></label></th>
                 <td>
                 	<input id="emailId" name="email"  value="${principalEmployer.email}" style="width: 100%;height: 20px;" type="text" size="30" maxlength="30" readonly  />
                 </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.mobileNumber"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.mobileNumber"/></label></th>
                 <td>
                 	<input id="mobileId" name="mobile"  value="${principalEmployer.mobile}" style="width: 100%;height: 20px;" type="text" size="10" maxlength="10" readonly  />
                 </td>
@@ -235,91 +235,91 @@ table.ControlLayout td {
             </tr>
             
              <tr>
-           	   <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorAadhar"/></label></th>
+           	   <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorAadhar"/></label></th>
                 <td>
                 	<input id="aadharId" name="aadhar" value="${principalEmployer.aadhar}" style="width: 100%;height: 20px;" type="text" size="30" maxlength="12" readonly  />
                 </td>
-               <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.aadharDoc"/></label></th>
+               <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.aadharDoc"/></label></th>
                 <td>
-                 <a href="#" onclick="viewContractorFile('${principalEmployer.contractorregId}','${principalEmployer.createdBy }','${principalEmployer.aadharDoc }')">Download Aadhar</a>
+                 <a href="#" id="aadharDocId"  onclick="viewContractorFile('${principalEmployer.contractorregId}','${principalEmployer.createdBy }','${principalEmployer.aadharDoc }')">Download Aadhar</a>
                 </td>
                
            </tr>
             <tr>
            	   
-               <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorPan"/></label></th>
+               <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorPan"/></label></th>
                 <td>
                 	<input id="panId" name="pan" value="${principalEmployer.pan}" style="width: 100%;height: 20px;" type="text" size="30" maxlength="30" readonly  />
                 </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.panDoc"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.panDoc"/></label></th>
                 <td>
-                 <a href="#" onclick="viewContractorFile('${principalEmployer.contractorregId}','${principalEmployer.createdBy }','${principalEmployer.panDoc }')">Download Pan</a>
+                 <a href="#" id="panDocId" onclick="viewContractorFile('${principalEmployer.contractorregId}','${principalEmployer.createdBy }','${principalEmployer.panDoc }')">Download Pan</a>
                
                 </td>
            </tr>
             <tr>
-           	   <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorGst"/></label></th>
+           	   <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorGst"/></label></th>
                 <td>
                 	<input id="gstId" name="gst" value="${principalEmployer.gst}" style="width: 100%;height: 20px;" type="text" size="30" maxlength="30" readonly  />
                 </td>
-               <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractorAddress"/></label></th>
+               <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractorAddress"/></label></th>
                 <td>
                 	<input id="addressId" name="address" value="${principalEmployer.address}" style="width: 100%;height: 20px;" type="text" size="30" maxlength="30" readonly  />
                 </td>
                
            </tr>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.pfNumber"/></label></th>
-                <td><input type="text" name="pfNum" value="${principalEmployer.pfNum}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.natureOfWork"/></label></th>
-                <td><input type="text" name="natureOfWork" value="${principalEmployer.natureOfWork}" style="height: 20px;" size="30" maxlength="30"  readonly  /></td>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.pfNumber"/></label></th>
+                <td><input type="text" id="pfNumId" name="pfNum" value="${principalEmployer.pfNum}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.natureOfWork"/></label></th>
+                <td><input type="text" id="natureOfWorkId" name="natureOfWork" value="${principalEmployer.natureOfWork}" style="height: 20px;" size="30" maxlength="30"  readonly  /></td>
             </tr>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.managerName"/></label></th>
-                <td><input type="text" name="managerName" value="${principalEmployer.managerName}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.locationOfWork"/></label></th>
-                <td><input type="text" name="locofWork" value="${principalEmployer.locofWork}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.managerName"/></label></th>
+                <td><input type="text" id="managerNameId" name="managerName" value="${principalEmployer.managerName}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.locationOfWork"/></label></th>
+                <td><input type="text" id="locofWorkId" name="locofWork" value="${principalEmployer.locofWork}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
             </tr>
             <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.totalStrength"/></label></th>
-                <td><input type="text" name="totalStrength" value="${principalEmployer.totalStrength}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.rcMaxEmployees"/></label></th>
-                <td><input type="text" name="rcMaxEmp" value="${principalEmployer.rcMaxEmp}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.totalStrength"/></label></th>
+                <td><input type="text" id="totalStrengthId" name="totalStrength" value="${principalEmployer.totalStrength}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.rcMaxEmployees"/></label></th>
+                <td><input type="text" id="rcMaxEmpId" name="rcMaxEmp" value="${principalEmployer.rcMaxEmp}" style="height: 20px;" size="30" maxlength="30" readonly  /></td>
             </tr>
            
              <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractFrom"/></label></th>
-                <td><input type="text" name="contractFrom" value="${principalEmployer.contractFrom}" style="height: 20px;" size="30" maxlength="30"  readonly /></td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractTo"/></label></th>
-                <td><input type="text" name="contractTo" value="${principalEmployer.contractTo}" style="height: 20px;" size="30" maxlength="30"  readonly  /></td>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractFrom"/></label></th>
+                <td><input type="text" id="contractFromId" name="contractFrom" value="${principalEmployer.contractFrom}" style="height: 20px;" size="30" maxlength="30"  readonly /></td>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractTo"/></label></th>
+                <td><input type="text" id="contractToId" name="contractTo" value="${principalEmployer.contractTo}" style="height: 20px;" size="30" maxlength="30"  readonly  /></td>
             </tr>
              <tr>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.contractType"/></label></th>
-                <td><input type="text" name="contractType" onchange="toggleMainContractorRow()" value="${principalEmployer.contractType}"  style="height: 20px;" size="30" maxlength="30"  readonly /></td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.isRcVerified"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.contractType"/></label></th>
+                <td><input type="text" id="contractTypeId" name="contractType" onchange="toggleMainContractorRow()" value="${principalEmployer.contractType}"  style="height: 20px;" size="30" maxlength="30"  readonly /></td>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.isRcVerified"/></label></th>
           <td>
            <c:choose>
               <c:when test="${principalEmployer.rcVerified}">
                 <input type="checkbox" name="rcVerified" value="1" checked="checked" style="height: 20px;" onclick="return false;"/>
               </c:when>
            <c:otherwise>
-            <input type="checkbox" name="rcVerified" value="0" style="height: 20px;" onclick="return false;"/>
+            <input type="checkbox" id="rcVerifiedId"  name="rcVerified" value="0" style="height: 20px;" onclick="return false;"/>
            </c:otherwise>
           </c:choose>
         </td>
  </tr>
             <tr id="mainContractorRow" style="display: none;">
-            <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.mainContractor"/></label></th>
+            <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.mainContractor"/></label></th>
                 <td><input type="text" name="mainContractor" value="${principalEmployer.mainContractor}" style="height: 20px;" size="30" maxlength="30"  readonly  /></td>
             </tr>
             <tr>
-<th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.pfApplyDate"/></label></th>
+<th><label class="custom-label"><span class="required-field"></span><spring:message code="label.pfApplyDate"/></label></th>
                 <td>
                 	<input id="pfApplyDateId" name="pfApplyDate" value ="${principalEmployer.pfApplyDate}" style="width: 100%;height: 20px; color: black;" type="text" size="30" maxlength="30" readonly />
                 </td>
-                <th><label class="custom-label"><span class="required-field">*</span><spring:message code="label.pfDoc"/></label></th>
+                <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.pfDoc"/></label></th>
                 <td>
-                 <a href="#" onclick="viewContractorFile('${principalEmployer.contractorregId}','${principalEmployer.createdBy }','${principalEmployer.pfDoc }')">Download PF</a>
+                 <a href="#" id="pfDocId"  onclick="viewContractorFile('${principalEmployer.contractorregId}','${principalEmployer.createdBy }','${principalEmployer.pfDoc }')">Download PF</a>
                 </td>
 </tr>
         </tbody>

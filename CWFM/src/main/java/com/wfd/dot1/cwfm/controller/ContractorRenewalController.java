@@ -205,15 +205,14 @@ public class ContractorRenewalController {
 		            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		        }
 		    }
-		 
 	 
 	 @PostMapping("/save")
 	    @ResponseBody
 	    public ResponseEntity<String> saveRenewal(
 	            @RequestParam("jsonData") String jsonData,
-	            @RequestParam("aadharFile") MultipartFile aadharFile,
-	            @RequestParam("panFile") MultipartFile panFile,
-	            @RequestParam("pfFile") MultipartFile pfFile,
+	            @RequestParam(value = "aadharFile", required = false) MultipartFile aadharFile,
+	            @RequestParam(value = "panFile", required = false) MultipartFile panFile,
+	            @RequestParam(value = "pfFile", required = false) MultipartFile pfFile,
 	            @RequestParam("renewalAttachments") List<MultipartFile> renewalAttachments,
 	            HttpServletRequest request) {
 

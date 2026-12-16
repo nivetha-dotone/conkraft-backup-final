@@ -271,10 +271,10 @@ public class ContractorServiceImpl implements ContractorService{
 		        reg.setGst(renewal.getGst());
 		        reg.setAddress(renewal.getAddress());
 		        reg.setPfApplyDate(renewal.getPfApplyDate());
-		        reg.setAadharDoc(aadharFile.getOriginalFilename());
-				reg.setPanDoc(panFile.getOriginalFilename());
+		        reg.setAadharDoc(aadharFile != null && !aadharFile.isEmpty() ? aadharFile.getOriginalFilename() : null);
+		        reg.setPanDoc(panFile != null && !panFile.isEmpty() ? panFile.getOriginalFilename() : null);
 				reg.setCreatedBy(username);
-				reg.setPfDoc(panFile.getOriginalFilename());
+				reg.setPfDoc(pfFile != null && !pfFile.isEmpty() ? pfFile.getOriginalFilename(): null);
 				reg.setRequestType("Renew");
 
 				 int workFlowTypeId=billDao.getWorkflowType("CONTRACTOR RENEWAL", String.valueOf(reg.getUnitId()));
@@ -303,52 +303,120 @@ public class ContractorServiceImpl implements ContractorService{
          String regId =contrDao.saveReg(reg);
 
          
-         if (regId != null) {
-        	 uploadDocuments(aadharFile,username,regId);
-        	 uploadDocuments(panFile,username,regId);
-             List<ContractorRegistrationPolicy> policies = new ArrayList<ContractorRegistrationPolicy>();
-             List<RenewalDocumentDTO> dto= renewal.getRenewalDocuments();
+         if (regId != null && !regId.trim().isEmpty()) {
 
-             // Set regId and file details in each policy
-             for (int i = 0; i < dto.size(); i++) {
-            	 RenewalDocumentDTO d = dto.get(i);
-            	 
-            	 ContractorRegistrationPolicy policy = new ContractorRegistrationPolicy();
-            	 policy.setContractorRegId(regId);
-            	 policy.setDocumentNumber(d.getDocumentNumber());
-            	 policy.setDocumentType(d.getDocumentType());
-            	 policy.setCoverage(Integer.parseInt(d.getCoverage()));
-            	 policy.setValidFrom(d.getValidFrom());
-            	 policy.setValidTo(d.getValidTo());
-            	 policy.setPanIndia(d.isPanIndia());
-            	 policy.setSubApplicable(d.isSubApplicable());
-            	 
-                 MultipartFile file = attachments.get(i);
-                 if (file != null && !file.isEmpty()) {
-                     policy.setFileName(file.getOriginalFilename());
-                     // Optionally: save file bytes or store to disk
-                     uploadDocuments(file,username,regId);
-                 } else {
-                     policy.setFileName(null);
+             // Upload optional contractor documents.
+             // If a file is null or empty, upload is skipped.
+             uploadOptionalDocument(aadharFile, username, regId);
+             uploadOptionalDocument(panFile, username, regId);
+             uploadOptionalDocument(pfFile, username, regId);
+
+          // Get renewal documents safely.
+             List<RenewalDocumentDTO> dto = renewal.getRenewalDocuments();
+
+             List<ContractorRegistrationPolicy> policies =
+                     new ArrayList<>();
+
+             if (dto != null && !dto.isEmpty()) {
+
+                 for (int i = 0; i < dto.size(); i++) {
+
+                     RenewalDocumentDTO d = dto.get(i);
+
+                     ContractorRegistrationPolicy policy =
+                             new ContractorRegistrationPolicy();
+
+                     policy.setContractorRegId(regId);
+                     policy.setDocumentNumber(d.getDocumentNumber());
+                     policy.setDocumentType(d.getDocumentType());
+                     policy.setCoverage(Integer.parseInt(d.getCoverage()));
+                     policy.setValidFrom(d.getValidFrom());
+                     policy.setValidTo(d.getValidTo());
+                     policy.setPanIndia(d.isPanIndia());
+                     policy.setSubApplicable(d.isSubApplicable());
+
+                     // Get corresponding optional attachment safely.
+                     MultipartFile file = null;
+
+                     if (attachments != null && i < attachments.size()) {
+                         file = attachments.get(i);
+                     }
+
+                     if (file != null && !file.isEmpty()) {
+
+                         policy.setFileName(getFileName(file));
+
+                         uploadOptionalDocument(file, username, regId);
+
+                     } else {
+
+                         policy.setFileName(null);
+                     }
+
+                     policies.add(policy);
                  }
-                 policies.add(policy);
              }
 
+             // Preserve existing policy-saving flow.
              this.savePolicies(policies, reg);
-             int workFlowTypeId=billDao.getWorkflowType("CONTRACTOR RENEWAL", String.valueOf(reg.getUnitId()));
-				if(workFlowTypeId == WorkFlowType.AUTO.getWorkFlowTypeId()) {
-					reg.setStatus(GatePassStatus.APPROVED.getStatus());
-					
-					System.out.println("AUTO approver detected → inserting work order into CMSWORKORDER_LLWC");
-	                contrDao.saveContractorWC(policies, reg);
 
-				}
-        
-        
-		
-	}else {
-		//renewal  failed
+             // Preserve existing AUTO approval workflow.
+             int workFlowTypeId = billDao.getWorkflowType(
+                     "CONTRACTOR RENEWAL",
+                     String.valueOf(reg.getUnitId())
+             );
+
+             if (workFlowTypeId == WorkFlowType.AUTO.getWorkFlowTypeId()) {
+
+                 reg.setStatus(GatePassStatus.APPROVED.getStatus());
+
+                 System.out.println(
+                         "AUTO approver detected → inserting work order into CMSWORKORDER_LLWC"
+                 );
+
+                 contrDao.saveContractorWC(policies, reg);
+             }
+
+         } else {
+
+             System.out.println("Contractor renewal registration failed.");
+         }
+     }
+	
+	private String getFileName(MultipartFile file) {
+
+	    if (file == null || file.isEmpty()) {
+	        return null;
+	    }
+
+	    String fileName = file.getOriginalFilename();
+
+	    if (fileName == null || fileName.trim().isEmpty()) {
+	        return null;
+	    }
+
+	    fileName = fileName.replace("\\", "/");
+
+	    return fileName.substring(fileName.lastIndexOf("/") + 1);
 	}
+	
+	private void uploadOptionalDocument(
+	        MultipartFile file,
+	        String username,
+	        String regId) {
+
+	    // Skip missing optional files.
+	    if (file == null || file.isEmpty()) {
+	        return;
+	    }
+
+	    String result = uploadDocuments(file, username, regId);
+
+	    if (!"success".equals(result)) {
+	        throw new IllegalStateException(
+	                "Unable to upload document: " + getFileName(file)
+	        );
+	    }
 	}
 	@Override
 	public ContractorRegistration getAllAvailableWoAndLicense(String unitId, String contractorId, String contractorCode,
