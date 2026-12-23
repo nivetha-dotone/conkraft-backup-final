@@ -681,7 +681,7 @@ function showFileNameBill(input, id) {
 							approverRole : $("#roleName").val().trim(),
 							roleId :$("#roleId").val().trim(),
 							type : '1',
-							unitId: $("#unitId").val().trim(),
+							unitId: $("#unitID").val().trim(),
 						};
 							  const xhr = new XMLHttpRequest();
 					xhr.open("POST", "/CWFM/billVerification/approveRejectBill", true); // Replace with your actual controller URL

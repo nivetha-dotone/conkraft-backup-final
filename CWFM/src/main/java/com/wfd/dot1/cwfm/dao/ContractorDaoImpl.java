@@ -1703,7 +1703,14 @@ public List<ApproverStatusDTO> getContractorApprovalDetails(String transactionId
     for (ApproverInfo approver : approverList) {
         ApproverStatusDTO dto = new ApproverStatusDTO();
        
-        dto.setUserRole(approver.getUserRole().toUpperCase());
+        //dto.setUserRole(approver.getUserRole().toUpperCase());
+        dto.setUserRole(
+			    statusMap.containsKey(approver.getUserRole())
+			    && (statusMap.get(approver.getUserRole()).getStatus() == 4 || statusMap.get(approver.getUserRole()).getStatus() == 5)
+			        ? approver.getUserRole().toUpperCase() + " - "
+			            + statusMap.get(approver.getUserRole()).getUserName().toUpperCase()
+			        : approver.getUserRole().toUpperCase()
+			);
 
         if (statusMap.containsKey(approver.getUserRole())) {
             ApprovalStatus status = statusMap.get(approver.getUserRole());
@@ -1760,6 +1767,7 @@ private List<ApprovalStatus> getApprovalStatusByContTransactionId(String transac
 		 info.setStatus(rs.getInt("Status"));
 		 info.setComments(rs.getString("Comments"));
 		 info.setLastUpdatedDate(rs.getString("LastUpdatedDate"));
+		 info.setUserName(rs.getString("FullName"));
 		 list.add(info);
 	 }
 	 return list;

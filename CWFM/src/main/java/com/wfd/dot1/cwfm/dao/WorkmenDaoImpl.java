@@ -1364,7 +1364,14 @@ public class WorkmenDaoImpl implements WorkmenDao {
 
 			ApproverStatusDTO dto = new ApproverStatusDTO();
 
-			dto.setUserRole(approver.getUserRole().toUpperCase());
+			//dto.setUserRole(approver.getUserRole().toUpperCase());
+			dto.setUserRole(
+				    statusMap.containsKey(approver.getUserRole())
+				    && (statusMap.get(approver.getUserRole()).getStatus() == 4 || statusMap.get(approver.getUserRole()).getStatus() == 5)
+				        ? approver.getUserRole().toUpperCase() + " - "
+				            + statusMap.get(approver.getUserRole()).getUserName().toUpperCase()
+				        : approver.getUserRole().toUpperCase()
+				);
 
 			if (!"Workmen Bulk Upload".equals(comments)) {
 
@@ -1387,7 +1394,7 @@ public class WorkmenDaoImpl implements WorkmenDao {
 					dto.setTimestamp(null);
 
 				}
-
+				
 				approverStatusList.add(dto);
 
 			}else {//workmen bulk upload other actions approval list
@@ -1457,6 +1464,7 @@ public class WorkmenDaoImpl implements WorkmenDao {
 			info.setStatus(rs.getInt("Status"));
 			info.setComments(rs.getString("Comments"));
 			info.setLastUpdatedDate(rs.getString("LastUpdatedDate"));
+			info.setUserName(rs.getString("FullName"));
 			list.add(info);
 		}
 		return list;
@@ -3763,6 +3771,7 @@ public class WorkmenDaoImpl implements WorkmenDao {
 					AadharCheckDto dto = new AadharCheckDto();
 					dto.setStatus(rs.getString("AadhaarUniquenessStatus"));
 					dto.setGatePassIds(rs.getString("GatePassIds"));
+					dto.setGatepassType(rs.getString("gatepasstype"));
 					return dto;
 				});
 	}

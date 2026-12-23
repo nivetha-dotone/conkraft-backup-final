@@ -3,7 +3,16 @@ package com.wfd.dot1.cwfm.dto;
 public class AadharCheckDto {
 
     private String status;
-    private String gatePassIds;
+    private String gatepassType;
+    public String getGatepassType() {
+		return gatepassType;
+	}
+
+	public void setGatepassType(String gatepassType) {
+		this.gatepassType = gatepassType;
+	}
+
+	private String gatePassIds;
 
     // getters & setters
     public String getStatus() {

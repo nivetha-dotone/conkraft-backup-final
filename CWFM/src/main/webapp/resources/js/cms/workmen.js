@@ -5523,6 +5523,23 @@ function uploadAadhaarFile() {
             document.getElementById("address").value = address;
             document.getElementById("relationName").value = fathername;
 
+// Check Aadhaar duplication after OCR extraction
+
+if (aadharNumber && /^\d{12}$/.test(aadharNumber)) {
+
+    let valid = aadharDuplicateDBCheck(aadharNumber);
+
+    if (!valid) {
+
+        hideLoader();
+
+        document.getElementById("otpMessage").innerText = "";
+
+        return;
+    }
+
+}
+
             // ✅ Lock fields
             document.getElementById("aadharNumber").readOnly = false;
             document.getElementById("firstName").readOnly = false;

@@ -3840,12 +3840,13 @@ public class WorkmenController {
 
 		String dbStatus = dto.getStatus();
 		String gatePassIds = dto.getGatePassIds();
-
+		String gatepassType = dto.getGatepassType();
+		gatepassType = gatepassType.substring(0, 1).toUpperCase() + gatepassType.substring(1).toLowerCase();
 		// ✅ 2. AADHAR ALREADY EXISTS CASE
 		if (dbStatus != null && !(dbStatus.equalsIgnoreCase("Unique") || dbStatus.equalsIgnoreCase("Invalid"))) {
 
 			status = "Aadhar already exists"
-					+ (gatePassIds != null && !gatePassIds.isBlank() ? " with GatePassId(s): " + gatePassIds : "");
+					+ (gatePassIds != null && !gatePassIds.isBlank() ? " with GatePassId(s): " + gatePassIds  +" as " +gatepassType : "");
 
 			result.put("status", status);
 			return result; // 🔥 STOP here

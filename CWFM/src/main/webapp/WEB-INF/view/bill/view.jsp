@@ -430,7 +430,7 @@ label {
                 </td>
                 <th><label class="custom-label"><span class="required-field"></span><spring:message code="label.unitCode"/></label></th>
                 <td><input type="text" id="unitCodeId" name="unitCode"  style="height: 20px;width: 100%;" value="${bvr.unitCode}"  readonly  />
-                	<input type="hidden" id="unitId" name="unitId"  style="height: 20px;width: 100%;" value="${bvr.unitId}"  readonly  />
+                	<input type="hidden" id="unitID" name="unitId"  style="height: 20px;width: 100%;" value="${bvr.unitId}"  readonly  />
                 </td>
              </tr>
             <tr>
