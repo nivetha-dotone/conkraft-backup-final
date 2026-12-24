@@ -377,6 +377,7 @@
     <th class="header-text">Account Number</th>
     <th class="header-text">Mobile Number</th>
     <th class="header-text">EIC Manager</th>
+    <th class="header-text">EIC Number</th>
     <th class="header-text">Insurance Type</th>
     <th class="header-text">WC ESIC Number</th>
     <th class="header-text">ESIC Number</th>

@@ -54,9 +54,15 @@ public class ContractWorkmenReportDTO {
     private String workorderExpiryDate;
     private String wcesicExpiryDate;
     private String licenseExpiryDate;
-    
+    private String eicNumber;
 
-    public String getWorkorderExpiryDate() {
+    public String getEicNumber() {
+		return eicNumber;
+	}
+	public void setEicNumber(String eicNumber) {
+		this.eicNumber = eicNumber;
+	}
+	public String getWorkorderExpiryDate() {
 		return workorderExpiryDate;
 	}
 	public void setWorkorderExpiryDate(String workorderExpiryDate) {

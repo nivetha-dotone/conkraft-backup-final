@@ -3841,17 +3841,32 @@ public class WorkmenController {
 		String dbStatus = dto.getStatus();
 		String gatePassIds = dto.getGatePassIds();
 		String gatepassType = dto.getGatepassType();
-		gatepassType = gatepassType.substring(0, 1).toUpperCase() + gatepassType.substring(1).toLowerCase();
-		// ✅ 2. AADHAR ALREADY EXISTS CASE
-		if (dbStatus != null && !(dbStatus.equalsIgnoreCase("Unique") || dbStatus.equalsIgnoreCase("Invalid"))) {
 
-			status = "Aadhar already exists"
-					+ (gatePassIds != null && !gatePassIds.isBlank() ? " with GatePassId(s): " + gatePassIds  +" as " +gatepassType : "");
-
-			result.put("status", status);
-			return result; // 🔥 STOP here
+		if (gatepassType != null && !gatepassType.isBlank()) {
+		    gatepassType = gatepassType.trim().substring(0, 1).toUpperCase()
+		            + gatepassType.trim().substring(1).toLowerCase();
+		} else {
+		    gatepassType = "";
 		}
+		// 2. AADHAR ALREADY EXISTS CASE
+		if (dbStatus != null &&
+		        !(dbStatus.equalsIgnoreCase("Unique") ||
+		          dbStatus.equalsIgnoreCase("Invalid"))) {
 
+		    status = "Aadhar already exists";
+
+		    if (gatePassIds != null && !gatePassIds.isBlank()) {
+
+		        status += " with GatePassId(s): " + gatePassIds;
+
+		        if (!gatepassType.isBlank()) {
+		            status += " as " + gatepassType;
+		        }
+		    }
+
+		    result.put("status", status);
+		    return result;
+		}
 		// ✅ 3. INVALID CASE
 		if ("Invalid".equalsIgnoreCase(status)) {
 			result.put("status", status);

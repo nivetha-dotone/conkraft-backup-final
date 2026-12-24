@@ -134,7 +134,7 @@ public class ReportsController {
 	    columns = Arrays.asList("Gate Pass Type","Gate Pass Id","First Name","Last Name","Relative Name","DOJ","Birth Date","Phone 1","Address","Employment Status","DOT","Reasoning",
 	            "Unit Code","Unit Name","Main Contractor Code","Main Contractor Name","Sub Contractor Code","Sub Contractor Name","SAP Workorder Number","Department","Section",
 	            "Trade","Skill","Aadhar Number","Gender","Marital Status","Hazardous Area","Access Area","Technical","Academic","Blood Group","Accommodation",
-	            "Bank Branch","Account Number","Mobile Number","EIC Manager","Insurance Type","WC ESIC Number","ESIC Number","LL Number","PF Applicable","PF Number","UAN Number",
+	            "Bank Branch","Account Number","Mobile Number","EIC Manager","EIC Number","Insurance Type","WC ESIC Number","ESIC Number","LL Number","PF Applicable","PF Number","UAN Number",
 	            "Health Check Date","Zone","PVS Doc Type","Emergency Contact Name","Emergency Contact Number");
 	    for (ContractWorkmenReportDTO c : workmen) {
 	        Map<String, String> row = new LinkedHashMap<>();
@@ -175,6 +175,7 @@ public class ReportsController {
 	        row.put("Account Number", value(c.getAccountNumber()));
 	        row.put("Mobile Number", value(c.getMobileNumber()));
 	        row.put("EIC Manager", value(c.getEicmanager()));
+	        row.put("EIC Number", value(c.getEicNumber()));
 	        row.put("Insurance Type", value(c.getInsuranceType()));
 	        row.put("WC ESIC Number", value(c.getWcesicno()));
 	        row.put("ESIC Number", value(c.getEsicNumber()));

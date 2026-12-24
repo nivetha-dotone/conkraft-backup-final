@@ -4416,6 +4416,7 @@ public class WorkmenDaoImpl implements WorkmenDao {
 						dto.setAccountNumber(rs.getString("AccountNumber"));
 						dto.setMobileNumber(rs.getString("MobileNumber"));
 						dto.setEicmanager(rs.getString("eicmanager"));
+						dto.setEicNumber(rs.getString("EicNumber"));
 						dto.setInsuranceType(rs.getString("insuranceType"));
 						dto.setWcesicno(rs.getString("wcesicno"));
 						dto.setEsicNumber(rs.getString("EsicNumber"));
