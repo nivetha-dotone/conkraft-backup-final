@@ -1448,7 +1448,8 @@ function validateWageCostReport() {
     // Use your actual existing transaction ID field.
     const transactionId =
         ($("#transactionId").val() || "").trim();
-
+    const unitId = ($("#unitId").val() || "").trim();
+    console.log(unitId);
     if (!transactionId) {
         $("#error-kronosFile")
             .text("Transaction ID is required to save the Wage Cost Report.")
@@ -1461,6 +1462,7 @@ function validateWageCostReport() {
 
     formData.append("file", $file[0].files[0]);
     formData.append("transactionId", transactionId);
+    formData.append("unitId", unitId);
 
     return $.ajax({
         url: "/CWFM/billVerification/validateWageCostReport",

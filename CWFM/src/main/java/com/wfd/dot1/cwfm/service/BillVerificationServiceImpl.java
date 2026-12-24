@@ -284,7 +284,7 @@ public class BillVerificationServiceImpl implements BillVerificationService {
 
 	@Override
 	public WageCostReportResponse validateAndSave(MultipartFile file, List<PersonOrgLevel> contList, String userId,
-			String transactionId) {
+			String transactionId,String unitId) {
 
 		try {
 			// 1. Validate file and required context.
@@ -432,7 +432,7 @@ public class BillVerificationServiceImpl implements BillVerificationService {
 			// 5. Reject the entire upload if any gate pass is not owned
 			// by a contractor belonging to the logged-in user.
 			List<String> invalidNumbers = billDao.findEntryPassNumbersNotBelongingToContractors(entryPassNumbers,
-					contractorIds);
+					contractorIds,unitId);
 
 			if (invalidNumbers != null && !invalidNumbers.isEmpty()) {
 				List<String> invalidList = invalidNumbers.stream().filter(Objects::nonNull).map(String::trim)
@@ -440,7 +440,7 @@ public class BillVerificationServiceImpl implements BillVerificationService {
 
 				if (!invalidList.isEmpty()) {
 					return response(false, "Workmen are not belonging to the logged-in user's "
-							+ "contractors. Invalid gate passes: " + String.join(", ", invalidList));
+							+ "contractors or selected principalemployer. Invalid gate passes: " + String.join(", ", invalidList));
 				}
 			}
 

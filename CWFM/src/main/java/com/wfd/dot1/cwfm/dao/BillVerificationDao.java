@@ -74,7 +74,7 @@ public interface BillVerificationDao {
 
 	Long findContractorIdByUserAccount(String userAccount);
 
-	List<String> findEntryPassNumbersNotBelongingToContractors(List<String> entryPassNumbers, List<Long> contractorIds);
+	List<String> findEntryPassNumbersNotBelongingToContractors(List<String> entryPassNumbers, List<Long> contractorIds, String unitId);
 
 	int saveWageCostReport(List<Map<String, Object>> reportRows, List<PersonOrgLevel> contList, int updatedBy);
 

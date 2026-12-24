@@ -863,7 +863,7 @@ public int saveWageCostReport(
 	@Override
 	public List<String> findEntryPassNumbersNotBelongingToContractors(
 	        List<String> entryPassNumbers,
-	        List<Long> contractorIds) {
+	        List<Long> contractorIds,String unitId) {
 
 	    if (entryPassNumbers == null || entryPassNumbers.isEmpty()) {
 	        return Collections.emptyList();
@@ -888,11 +888,12 @@ public int saveWageCostReport(
 	            "FROM GATEPASSMAIN gpm " +
 	            "WHERE gpm.ContractorId IN (" + contractorPlaceholders + ") " +
 	            "AND CAST(gpm.GatePassId AS NVARCHAR(50)) IN (" +
-	            passPlaceholders + ")";
+	            passPlaceholders + ") and gpm.UnitId=?";
 
 	    List<Object> parameters = new ArrayList<>();
 	    parameters.addAll(contractorIds);
 	    parameters.addAll(entryPassNumbers);
+	    parameters.add(unitId); // Single Unit ID
 
 	    List<String> validPassNumbers = jdbcTemplate.queryForList(
 	            sql, String.class, parameters.toArray());

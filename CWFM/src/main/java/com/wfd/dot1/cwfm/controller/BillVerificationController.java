@@ -420,6 +420,7 @@ public class BillVerificationController {
     public ResponseEntity<WageCostReportResponse> validateWageCostReport(
             @RequestParam("file") MultipartFile file,
             @RequestParam("transactionId") String transactionId,
+            @RequestParam("unitId") String unitId,
             HttpServletRequest request) {
 
         HttpSession session = request.getSession(false);
@@ -455,7 +456,8 @@ public class BillVerificationController {
                         file,
                         contList,
                         String.valueOf(user.getUserId()),
-                        transactionId);
+                        transactionId,
+                        unitId);
 
         return ResponseEntity.ok(result);
     }
